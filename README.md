@@ -3,6 +3,12 @@
 인스타그램과 유튜브에서 추천한 맛집을 분류별로 모아 보여 주는 홈페이지 시안입니다.
 가게, 메뉴, 가격, 평점, 추천한 사람은 모두 지어낸 예시입니다.
 
+[![컴퓨터에서 본 맛모음 화면](docs/pc.webp)](https://claude.ai/artifact/XropcjosCnpi4nQLqsAiWS)
+
+그림을 누르면 직접 눌러 볼 수 있는 시안이 열립니다. 초대받은 사람만 볼 수 있습니다.
+
+<details><summary>휴대폰 화면 보기</summary><br><img src="docs/mobile.webp" width="300" alt="휴대폰에서 본 맛모음 화면"></details>
+
 ## 보는 법
 저장소를 내려받아 `index.html`을 브라우저로 엽니다. 설치할 것은 없습니다.
 
