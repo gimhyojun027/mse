@@ -36,6 +36,17 @@ h1{font-size:clamp(27px,3.5vw,40px)}
 .menu{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 26px;font-size:15px}.menu li{display:flex;justify-content:space-between;gap:10px}.menu b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .top-menu{grid-template-columns:minmax(0,1fr);font-size:17px;border-top:1px solid var(--line);padding-bottom:7px;border-bottom:1px dashed var(--line)}.top-menu b{color:var(--hi)}.none-menu{border-top:1px solid var(--line);padding:9px 0 2px;color:var(--soft);font-size:15px}
 .p{container-type:inline-size}@container(max-width:380px){.menu{grid-template-columns:minmax(0,1fr)}}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.p .mh h4{margin:0}.ed{min-height:44px;border:0;background:none;padding:0 0 0 16px;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}.ed:hover{color:var(--hi)}
+#ed{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #6b3d4a;border-radius:10px;background:var(--card);color:var(--ink)}#ed::backdrop{background:#0b0508cc}
+#ed form{padding:20px 22px 0}#ed label,#ed .lb{display:block;font-weight:500;color:var(--hi);margin:16px 0 6px}
+#ed textarea{display:block;width:100%;height:116px;resize:vertical;font:inherit;line-height:1.5;color:inherit;background:var(--bg);border:1px solid #6b5159;border-radius:6px;padding:10px 12px}#ed ::placeholder{color:#a8948e}
+#ed .b{min-height:46px;padding:0 18px;border:1px solid var(--hi);border-radius:6px;background:none;color:var(--hi)}#ed .b.main{background:var(--hi);color:#2b131b;font-weight:500}#ed .b.plain{border-color:var(--line);color:var(--ink)}
+#paste{margin-top:8px}#skip{margin-top:8px;font-size:15px;color:#f4c04e}
+#rows{list-style:none;margin:0;padding:0}#rows li{display:grid;grid-template-columns:minmax(0,1fr) 118px auto 44px;gap:8px;align-items:center;margin-bottom:8px}
+#rows input[type=text]{width:100%;height:46px;background:var(--bg);border:1px solid #6b5159;border-radius:6px;padding:0 12px}#rows .pr{text-align:right;font-variant-numeric:tabular-nums}#rows [aria-invalid=true]{border-color:var(--red)!important}
+#rows label{display:flex;align-items:center;gap:7px;min-height:44px;margin:0;font-weight:400;color:var(--ink)}#rows .x{height:44px;border:0;background:none;font-size:22px;color:var(--soft)}#rows .x:hover{color:var(--red)}
+.end{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:16px -22px 0;padding:12px 22px 16px;background:var(--card);border-top:1px solid var(--line)}#say{flex:1 0 100%;font-size:15px;color:#f4c04e}#say:empty{display:none}#undo{margin-left:auto}
+@media(max-width:560px){#ed form{padding:16px 14px 0}.end{margin-inline:-14px;padding-inline:14px}#rows li{grid-template-columns:minmax(0,1fr) 84px auto 26px;gap:5px}#rows label{gap:4px}#rows .x{padding:0}#rows input[type=text]{padding:0 7px}#ed .b{padding:0 13px}}
 .near{margin-top:12px}.near b{font-weight:500;color:var(--hi)}.credit{position:absolute;right:6px;bottom:4px;font-size:13px;line-height:1.3;color:#d3c0b9;background:#120b0ecc;padding:1px 5px;border-radius:3px;pointer-events:none}
 .strip{overflow-x:auto;margin:0 12px 14px;border-radius:7px;cursor:pointer;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip img{display:block;width:100%;height:auto;aspect-ratio:968/170;background:#2b1f24}
 .t{display:grid;grid-template-columns:minmax(0,1.1fr) 116px minmax(0,1.1fr) 50px;gap:0 14px;align-items:baseline}.t>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -77,7 +88,11 @@ h3{font-size:20px}.inl{display:none}
 <select id="sort" aria-label="정렬"><option value="near" id="onear">가까운 순</option><option value="new">최신 리뷰순</option><option value="many">네이버 리뷰 많은순</option><option value="score">평점 높은순</option><option value="cheap">가격 낮은순</option></select></div></div>
 <p class="meta" style="margin-bottom:10px">예시 화면입니다. 가게, 사진, 메뉴, 추천한 사람, 구독자 수, 평점, 영업시간, 가격은 실제와 다릅니다</p><div class="split"><div id="list"></div><aside id="side" aria-live="polite" aria-label="고른 가게 정보"></aside></div></section></main>
 <section class="how w" id="how"><h2>분류 기준과 출처</h2>
-<details id="std"><summary>음식 분류 기준 보기</summary><p class="meta">한국표준산업분류 11차의 음식점 및 주점업 22개 업종을 모두 대조했습니다. 이름이 없는 음식은 그 밖의 항목에 담습니다. <a href="https://github.com/cran/KSIC" target="_blank" rel="noopener">대조한 자료</a></p><ul id="stdl"></ul></details><details id="cre"><summary>예시 사진 출처 보기</summary><p class="meta">Open Images에 모인 사진을 잘라서 썼습니다. 모두 CC BY 2.0이며 예시 가게와는 관계없는 사진입니다. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">이용 조건</a></p><p id="crel"></p></details><footer>맛모음 디자인 시안. 거리는 대략의 직선거리입니다. 지도 자료는 OpenStreetMap 기여자, Overture Maps Foundation, 서울 열린데이터에서 가져왔습니다. 영상 보기 링크는 지금은 유튜브와 인스타그램 첫 화면으로 열리고, 실제 자료를 넣으면 추천한 영상으로 바로 연결됩니다. 네이버 버튼은 지금은 동네와 음식 종류 검색으로 열리고, 실제 가게를 넣으면 그 가게 페이지로 연결됩니다.</footer></section>
+<details id="std"><summary>음식 분류 기준 보기</summary><p class="meta">한국표준산업분류 11차의 음식점 및 주점업 22개 업종을 모두 대조했습니다. 이름이 없는 음식은 그 밖의 항목에 담습니다. <a href="https://github.com/cran/KSIC" target="_blank" rel="noopener">대조한 자료</a></p><ul id="stdl"></ul></details><details id="cre"><summary>예시 사진 출처 보기</summary><p class="meta">Open Images에 모인 사진을 잘라서 썼습니다. 모두 CC BY 2.0이며 예시 가게와는 관계없는 사진입니다. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">이용 조건</a></p><p id="crel"></p></details><footer>맛모음 디자인 시안. 거리는 대략의 직선거리입니다. 지도 자료는 OpenStreetMap 기여자, Overture Maps Foundation, 서울 열린데이터에서 가져왔습니다. 영상 보기 링크는 지금은 유튜브와 인스타그램 첫 화면으로 열리고, 실제 자료를 넣으면 추천한 영상으로 바로 연결됩니다. 네이버 버튼은 지금은 동네와 음식 종류 검색으로 열리고, 실제 가게를 넣으면 그 가게 페이지로 연결됩니다. 사람이 넣은 메뉴는 예시 메뉴 대신 나옵니다.</footer></section>
+<dialog id="ed" aria-labelledby="edt"><form id="edf" novalidate><h2 id="edt"></h2><p class="meta" id="kept"></p>
+<label for="raw">메뉴 붙여 넣기</label><textarea id="raw" placeholder="메뉴 글을 복사해 그대로 붙여 넣으세요&#10;제철 솥밥 정식 18,000원&#10;고등어구이 정식 1만9천원"></textarea><button type="button" class="b" id="paste">이름과 가격으로 나누기</button><p id="skip" role="status"></p>
+<div class="lb">메뉴 목록</div><ul id="rows"></ul><button type="button" class="b plain" id="plus">한 줄 더하기</button>
+<div class="end"><p id="say" role="alert"></p><button class="b main" id="ok">저장</button><button type="button" class="b plain" id="no">닫기</button><button type="button" class="b plain" id="undo">넣은 메뉴 지우기</button></div></form></dialog>
 <script src="map.js"></script><script src="credits.js"></script>
 <script>
 {
@@ -268,9 +283,14 @@ kbuffet|평일 점심 12,저녁과 주말 15|어린이 8,막걸리 5,식혜 0
 refill|소고기와 돼지고기 23,돼지고기만 19|어린이 12,된장찌개 5,냉면 6,음료 무제한 3
 buffet-etc|채식 뷔페 점심 16,채식 뷔페 저녁 21|어린이 10,포장 상자 13,콤부차 6`.split('\n').map(l=>{const [k,...g]=l.split('|');return [k,g.map(x=>x.split(',').map(i=>{const c=i.lastIndexOf(' ');return [i.slice(0,c),+i.slice(c+1)]}))]}));
 // 가게가 네이버에 메뉴판을 올리지 않은 경우도 보이도록 일부 가게는 비워 둔다
-const menu=s=>{if(s.id%9===0)return `<h4>메뉴판</h4><p class="none-menu">가게가 네이버에 올린 메뉴판이 없습니다.</p>`;
- const m=1+(s.id%5-2)*.06,row=([n,p])=>`<li><span>${esc(n)}</span><b>${p?(Math.max(1,Math.round(p*m*2)/2)*1000).toLocaleString('ko-KR')+'원':'무료'}</b></li>`,[top,etc]=MENU[s.k];
- return `<h4>메뉴판</h4><ul class="menu top-menu">${top.map(row).join('')}</ul><ul class="menu">${etc.map(row).join('')}</ul>`};
+const saved=new Map(); // 사람이 넣은 메뉴. 가게 번호 → [{n:이름,p:가격 또는 null,t:대표}]
+const won1=p=>p===null?'변동':p?p.toLocaleString('ko-KR')+'원':'무료';
+const board=s=>{const mine=saved.get(s.id);let top,etc;
+ if(mine){top=mine.filter(x=>x.t);if(!top.length)top=mine.slice(0,2);etc=mine.filter(x=>!top.includes(x))}
+ else if(s.id%9!==0){const m=1+(s.id%5-2)*.06;[top,etc]=MENU[s.k].map(g=>g.map(([n,p])=>({n,p:p&&Math.max(1,Math.round(p*m*2)/2)*1000})))}
+ const row=x=>`<li><span>${esc(x.n)}</span><b>${won1(x.p)}</b></li>`;
+ return `<div class="mh"><h4>메뉴판</h4><button type="button" class="ed" data-edit="${s.id}">${mine?'메뉴 고치기':'메뉴 넣기'}</button></div>`+(top?`<ul class="menu top-menu">${top.map(row).join('')}</ul>${etc.length?`<ul class="menu">${etc.map(row).join('')}</ul>`:''}`:'<p class="none-menu">가게가 네이버에 올린 메뉴판이 없습니다.</p>')};
+const menu=s=>`<div data-menu="${s.id}">${board(s)}</div>`;
 const URLS={[Y]:'https://www.youtube.com/',[I]:'https://www.instagram.com/'};
 const panel=s=>`<div class="p"><div class="ph"><div><h2>${esc(s.name)}</h2><address>${esc(s.addr)}</address><span class="meta">${cat(s.k).n}${far(s)&&', '+far(s)}</span><div class="hp">${state(s)} <span class="meta">${price(s)}</span></div></div>${nv(s)}</div>
 <h4>추천한 사람</h4>${people(s).map(v=>`<div class="v"><div><b>${esc(v.who)}</b><span class="fan">${fans(v)}</span></div><a class="go" href="${URLS[v.src]}" target="_blank" rel="noopener" aria-label="${esc(v.who)} ${v.src} 영상 보기">${v.src} 보기</a></div>`).join('')}
@@ -397,8 +417,64 @@ $('q').addEventListener('input',draw);for(const i of['src','won','sort'])$(i).ad
 addEventListener('hashchange',route);
 $('stdl').innerHTML=STD.map(([c,n,t])=>`<li>${c} ${n}<span>${t}</span></li>`).join('');
 $('crel').innerHTML=CREDITS.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(', ');
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({any,dong,main,pick,q:$('q').value,s:$('src').value,w:$('won').value,o:$('sort').value}));
-const start=d=>{if(G[d?.dong]){dong=d.dong;$('dong').value=dong;any=!!d.any;main=M.some(x=>x[0]===d.main)?d.main:'';pick=main?d.pick:'';$('q').value=d.q;$('src').value=d.s;$('won').value=d.w||'';$('sort').value=d.o}way();route()};
+// 메뉴 입력. Claude 시안에서는 함께 쓰는 저장소에, 파일로 열면 이 기기에 저장한다
+// 글자를 가격으로. 숫자면 원, 정해지지 않은 가격은 null, 모르면 undefined
+const money=t=>{t=t.replace(/[\s,]/g,'').replace(/원$/,'');if(/^(변동|변동가격|시가|가격문의|싯가)$/.test(t))return null;if(/^(무료|0)$/.test(t))return 0;
+ let m=t.match(/^(\d+(?:\.\d+)?)만(?:(\d+(?:\.\d+)?)천|(\d{1,4}))?$/),v;if(m)v=m[1]*1e4+(m[2]||0)*1e3+ +(m[3]||0);
+ else if(m=t.match(/^(\d+(?:\.\d+)?)천$/))v=m[1]*1e3;else if(/^\d{1,3}\.\d$/.test(t))v=t*1e3;else if(/^\d+$/.test(t))v=+t;
+ v=Math.round(v);return v>=100&&v<=1e7?v:undefined};
+const TAG=/(\d+(?:\.\d+)?만\s*(?:\d+(?:\.\d+)?천|\d{1,4})?\s*원?|\d+(?:\.\d+)?천\s*원?|\d{1,3}(?:,\d{3})+\s*원?|\d{3,7}\s*원|\d{4,7}|(?<![\d.])\d{1,3}\.\d|무료|시가|싯가|변동\s*가격|변동|가격\s*문의)$/;
+function split(text){const out=[],skip=[];let wait=[],star=false;
+ for(let l of text.split(/\r?\n/)){l=l.replace(/^[\s•·\-*]+|\s+$/g,'');if(!l||/^(메뉴|메뉴판|사진|이미지|더보기|펼쳐서 더보기)$/.test(l))continue;if(/^대표( ?메뉴)?$/.test(l)){star=true;continue}
+  const m=l.match(TAG);if(!m){wait.push(l);continue}
+  let n=l.slice(0,m.index).replace(/[\s.:~\-–—…·|]+$/,'');const range=/[~\-–]\s*$/.test(l.slice(0,m.index))&&/\d\s*원?$/.test(n),p=money(m[0]);
+  if(!n&&wait.length){n=wait[0];wait=[]}
+  if(/^대표\s+/.test(n)){star=true;n=n.replace(/^대표\s+/,'')}
+  if(!n||range||p===undefined||/\d,\d{3}|\d{3,}\s*원/.test(n))skip.push(l);else out.push({n:n.slice(0,40),p,t:star});
+  skip.push(...wait);wait=[];star=false}
+ return [out,skip.concat(wait)]}
+let store,now=0,seen='';const ed=$('ed'),pile=id=>JSON.stringify(saved.get(id)||null);
+const clean=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.n==='string'&&x.n&&(x.p===null||Number.isFinite(x.p)&&x.p>=0)).slice(0,80).map(x=>({n:x.n.slice(0,40),p:x.p,t:!!x.t})):[];
+const refresh=()=>document.querySelectorAll('[data-menu]').forEach(e=>{const h=board(S.find(s=>s.id===+e.dataset.menu));if(e._h!==h){const f=e.contains(document.activeElement);e.innerHTML=e._h=h;if(f)e.querySelector('.ed').focus()}});
+const put=(id,items)=>items.length?saved.set(id,items):saved.delete(id);
+const local={where:'이 화면에서는 이 기기에만 저장됩니다.',async set(id,items){put(id,items);localStorage.setItem('menus',JSON.stringify([...saved]))}};
+const kept=()=>$('kept').textContent=store?store.where:'저장할 곳에 연결하는 중입니다.';
+const ready=(async()=>{const db=await window.claude?.use?.('db').catch(()=>null);
+ if(!db){store=local;try{for(const [id,a] of JSON.parse(localStorage.getItem('menus')||'[]'))put(+id,clean(a))}catch{}}
+ else{const col=db.collection('menus');
+  await new Promise(done=>{setTimeout(done,10000);col.onSnapshot(q=>{saved.clear();q.docs.forEach(d=>put(+d.id.slice(1),clean(d.data().items)));refresh();if(!q.metadata?.fromCache)done()},()=>{$('say').textContent='다른 사람이 넣은 메뉴를 불러오지 못했습니다. 새로고침해 주세요.';done()})});
+  store={where:'저장하면 이 시안을 함께 보는 사람에게도 보입니다.',async set(id,items){const d=db.doc('menus/s'+id);items.length?await d.set({items}):await d.delete();put(id,items)}}}
+ refresh();if(ed.open&&!dirty())fill();kept()})();
+function line(x={},focus){const li=document.createElement('li');li.innerHTML='<input type="text" class="nm" maxlength="40" aria-label="메뉴 이름" placeholder="메뉴 이름"><input type="text" class="pr" maxlength="12" aria-label="가격" placeholder="가격"><label><input type="checkbox">대표</label><button type="button" class="x" aria-label="이 줄 지우기">×</button>';
+ const [n,p,t]=li.querySelectorAll('input');n.value=x.n||'';p.value=x.raw??(x.p===undefined?'':won1(x.p));t.checked=!!x.t;$('rows').append(li);if(focus)n.focus()}
+const raws=()=>[...$('rows').children].map(li=>{const [n,p,t]=li.querySelectorAll('input');return {n:n.value.trim(),raw:p.value.trim(),t:t.checked}}).filter(x=>x.n||x.raw);
+const dirty=()=>!!$('raw').value.trim()||JSON.stringify(raws())!==first;let first='[]';
+function fill(){$('rows').textContent='';const a=saved.get(now)||[];a.forEach(x=>line(x));if(!a.length)line();seen=pile(now);first=JSON.stringify(raws());$('undo').hidden=!a.length}
+function edit(id,draft){const s=S.find(x=>x.id===id);if(!s)return;now=id;$('edt').textContent=s.name+' 메뉴';$('raw').value=draft?.raw||'';$('skip').textContent=$('say').textContent='';fill();if(draft){$('rows').textContent='';draft.rows.forEach(x=>line(x));if(!draft.rows.length)line()}kept();leave=wipe=false;ed.showModal();$('raw').focus()}
+let leave=false,wipe=false;
+const back=()=>[...document.querySelectorAll(`[data-menu="${now}"] .ed`)].find(e=>e.offsetParent)?.focus();
+const shut=()=>{if(dirty()&&!leave){leave=true;$('say').textContent='저장하지 않은 내용이 있습니다. 버리려면 닫기를 한 번 더 누르세요.'}else{ed.close();back()}};
+async function save(items){if(!store){$('say').textContent='아직 연결하는 중입니다. 잠시 뒤 다시 눌러 주세요.';return}
+ if(pile(now)!==seen){seen=pile(now);$('say').textContent='그사이 다른 사람이 이 메뉴를 고쳤습니다. 그래도 바꾸려면 한 번 더 누르세요.';return}
+ $('ok').disabled=$('undo').disabled=true;$('say').textContent='저장하는 중입니다.';
+ try{await store.set(now,items);refresh();ed.close();back()}catch{$('say').textContent='저장하지 못했습니다. 고칠 권한이 있는지 확인하고 다시 눌러 주세요. 적은 내용은 그대로 있습니다.'}
+ $('ok').disabled=$('undo').disabled=false}
+$('paste').onclick=()=>{const [a,b]=split($('raw').value);[...$('rows').children].forEach(li=>{const [n,p]=li.querySelectorAll('input');if(!n.value.trim()&&!p.value.trim())li.remove()});a.forEach(x=>line(x));if(!$('rows').children.length)line();
+ $('raw').value=b.join('\n');$('skip').textContent=(a.length?`${a.length}개를 아래 목록에 넣었습니다. `:'')+(b.length?`${b.length}줄은 메뉴와 가격으로 읽지 못해 위 칸에 남겼습니다.`:a.length?'':'붙여 넣은 글이 없습니다.');if(a.length)$('rows').scrollIntoView({block:'nearest'})};
+$('plus').onclick=()=>line({},true);$('no').onclick=shut;ed.addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('undo').onclick=()=>{if(wipe)return save([]);wipe=true;$('say').textContent='넣은 메뉴를 모두 지웁니다. 지우려면 한 번 더 누르세요.'};
+$('rows').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){const li=x.parentNode,f=li.nextElementSibling||li.previousElementSibling;li.remove();if(f)f.querySelector('.nm').focus();else line({},true)}});
+$('rows').addEventListener('focusout',e=>{if(e.target.matches('.pr')&&e.target.value.trim()){const p=money(e.target.value);if(p!==undefined){e.target.value=won1(p);e.target.removeAttribute('aria-invalid')}}});
+ed.addEventListener('input',()=>{leave=wipe=false;$('say').textContent=''});
+$('edf').onsubmit=e=>{e.preventDefault();if($('raw').value.trim()&&!leave){leave=true;$('say').textContent='붙여 넣기 칸에 남은 글은 저장되지 않습니다. 이대로 저장하려면 한 번 더 누르세요.';return}
+ let bad;const items=[];for(const li of $('rows').children){const [n,p,t]=li.querySelectorAll('input'),name=n.value.trim(),v=p.value.trim();if(!name&&!v)continue;const c=money(v);n.toggleAttribute('aria-invalid',false);p.toggleAttribute('aria-invalid',false);
+  if(!name){n.setAttribute('aria-invalid',true);bad??=n}if(c===undefined){p.setAttribute('aria-invalid',true);bad??=p}items.push({n:name,p:c,t:t.checked})}
+ if(bad){bad.focus();$('say').textContent=bad.matches('.nm')?'메뉴 이름을 적어 주세요.':'가격은 18000처럼 원 단위로 적어 주세요. 정해지지 않았으면 변동이라고 적으면 됩니다.';return}
+ if(!items.length){$('say').textContent='메뉴를 한 개 이상 넣어 주세요.';return}
+ if(items.length>80){$('say').textContent='메뉴는 80개까지 넣을 수 있습니다.';return}save(items)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)edit(+b.dataset.edit)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ed:ed.open?{id:now,raw:$('raw').value,rows:raws()}:null,any,dong,main,pick,q:$('q').value,s:$('src').value,w:$('won').value,o:$('sort').value}));
+const start=d=>{if(G[d?.dong]){dong=d.dong;$('dong').value=dong;any=!!d.any;main=M.some(x=>x[0]===d.main)?d.main:'';pick=main?d.pick:'';$('q').value=d.q;$('src').value=d.s;$('won').value=d.w||'';$('sort').value=d.o}way();route();if(d?.ed)edit(d.ed.id,d.ed)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
