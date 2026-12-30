@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>맛모음 홈페이지 시안</title>
+<meta name="claude:search" content="유튜브와 인스타그램에서 추천한 맛집을 모아 보는 한국어 홈페이지 디자인 시안. 현재 위치, 동네 직접 고르기, 동네 상관없이 중 하나를 고르고 음식 분류로 좁힌다. 상호명, 별점, 주소의 세로줄을 맞춘 목록에서 가게마다 대표 사진 세 장을 훑어보고 가게를 누르면 옆 칸에 주소, 영업 상태, 메뉴판과 가격, 추천한 사람과 구독자 수, 네이버 평점, 도로와 지하철역이 그려진 지도가 나온다. 짙은 와인색 화면이고 가게는 모두 예시다. 맛집 모음, 식당 리뷰 사이트.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#160d10;--top:#2b131b;--card:#21151a;--ink:#f5ebe3;--soft:#bfaca6;--line:#46323a;--hi:#e9b7a0;--red:#ff8f7c;--none:#93827f;--self:#9cc4f4;--serif:"Noto Serif KR","AppleMyungjo",serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.logo,.score{font-family:var(--serif);font-weight:400;line-height:1.25;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.w{padding-inline:max(16px,calc((100% - 1200px)/2))}
+.table{background:linear-gradient(#3a1823,var(--top));padding-block:10px 22px}
+.top{display:flex;align-items:center;gap:22px;min-height:44px}.logo{font-size:24px;font-weight:500;margin-right:auto}
+.top a{color:var(--ink);text-decoration:none;padding:10px 0}.top a:hover{color:var(--hi)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 40px;align-items:end;margin:12px 0 20px}
+h1{font-size:clamp(27px,3.5vw,40px)}
+#q{width:100%;height:54px;border:0;border-bottom:1px solid var(--hi);border-radius:0;background:none;padding:0 4px}#q::placeholder{color:#cdb8b1}
+#cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-block:1px solid #6b3d4a}
+#cats button{min-height:52px;border:0;background:none;font:400 18px/1.25 var(--serif);padding:0 4px;color:var(--ink)}
+@media(hover:hover){#cats [aria-expanded=false]:hover{color:var(--hi)}}#cats [aria-expanded=true],#cats [aria-pressed=true]{background:var(--hi);color:#2b131b;font-weight:500}
+#subs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease-out;visibility:hidden}#subs.on{grid-template-rows:1fr;visibility:visible}
+#subs>div{overflow:hidden}#sub{display:flex;flex-wrap:wrap;gap:8px;padding:18px 2px 4px}
+#sub button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:1px solid #7a4b58;border-radius:23px;background:none}
+#sub [aria-pressed=false]:hover{border-color:var(--hi)}#sub [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#2b131b;font-weight:500}#sub span{font-size:13px;opacity:.85}
+.sec{padding-block:24px 8px}h2{font-size:26px}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.meta{color:var(--soft);font-size:14px}
+.find{display:flex;flex-wrap:wrap;gap:10px 14px}.way,#where{flex:1 0 100%}.home{flex:2 1 0}#q{flex:3 1 0;width:auto!important;height:48px!important}.home{display:flex;align-items:center;gap:12px}.home select{flex:1;height:48px;border:1px solid #7a4b58;border-radius:6px;background:#2b131b;padding:0 12px}
+.way{display:grid;grid-template-columns:repeat(3,auto);border:1px solid #7a4b58;border-radius:6px;overflow:hidden}.way button{min-height:46px;border:0;background:none;padding:0 6px}.way button+button{border-left:1px solid #7a4b58}.way [aria-pressed=true]{background:var(--hi);color:#2b131b;font-weight:500}
+.home select{width:100%}#where{min-height:22px;font-size:14px;color:#dcc8c1}[hidden]{display:none!important}
+.mapbox{position:relative;margin-top:8px}.map{display:block;width:100%;height:clamp(190px,26vh,280px);border-radius:6px;background:#120b0e;touch-action:pan-y;cursor:grab}
+.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#2b131bee;font-size:22px;line-height:1}
+.fit{display:flex;gap:8px;margin-top:8px}.fit button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:6px;background:none}.fit [aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
+.menu{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 26px;font-size:15px}.menu li{display:flex;justify-content:space-between;gap:10px}.menu b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.top-menu{grid-template-columns:minmax(0,1fr);font-size:17px;border-top:1px solid var(--line);padding-bottom:7px;border-bottom:1px dashed var(--line)}.top-menu b{color:var(--hi)}.none-menu{border-top:1px solid var(--line);padding:9px 0 2px;color:var(--soft);font-size:15px}
+.p{container-type:inline-size}@container(max-width:380px){.menu{grid-template-columns:minmax(0,1fr)}}
+.near{margin-top:12px}.near b{font-weight:500;color:var(--hi)}.credit{position:absolute;right:6px;bottom:4px;font-size:13px;line-height:1.3;color:#d3c0b9;background:#120b0ecc;padding:1px 5px;border-radius:3px;pointer-events:none}
+.strip{overflow-x:auto;margin:0 12px 14px;border-radius:7px;cursor:pointer;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip img{display:block;width:100%;height:auto;aspect-ratio:968/170;background:#2b1f24}
+.t{display:grid;grid-template-columns:minmax(0,1.1fr) 116px minmax(0,1.1fr) 50px;gap:0 14px;align-items:baseline}.t>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t h3{line-height:1.35;font-weight:500}.t .a{font-size:15px}.t .meta{line-height:1.45}.km{text-align:right;color:var(--hi);font-size:15px}.star{font-size:15px}.star i{font-style:normal;color:#f4c04e}.star span{color:var(--soft);font-size:14px}.now{color:#8fd6a5}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools select,.tools label{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:0 16px;display:flex;align-items:center;gap:8px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--hi)}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+#list{border-top:1px solid var(--hi)}.shop{border-bottom:1px solid var(--line)}
+.open{display:block;width:100%;border:0;background:none;padding:5px 12px 6px;text-align:left}
+.open:hover h3{color:var(--hi)}.shop.on,.cur{background:#38202a}.on h3,.cur h3{color:var(--hi)}
+h3{font-size:20px}.inl{display:none}
+#side{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;border-radius:8px;padding:18px 20px;background:var(--card)}
+#side:empty{display:none}address{font-style:normal}.hp{display:flex;flex-wrap:wrap;gap:0 12px}.ph{display:flex;justify-content:space-between;align-items:center;gap:14px}.p h4{font-size:15px;font-weight:500;margin:12px 0 2px;color:var(--hi)}
+.v{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}
+.v b{font-weight:500;font-size:17px}.fan{margin-left:10px;color:var(--hi);font-size:17px;white-space:nowrap}
+.go{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--hi);border-radius:6px;color:var(--hi);text-decoration:none}.go:hover{background:var(--hi);color:#2b131b}
+.nv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;min-height:48px;padding:0 14px;border-radius:6px;background:#0c6b38;color:#fff;text-decoration:none}.nv:hover{background:#0f7f43}.nv .score{font-size:24px}
+.empty{padding:44px 0;text-align:center}
+.how{background:var(--top);margin-top:56px;padding-block:40px}
+.how dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 32px;margin:20px 0 34px}.how dt{color:var(--hi);font-weight:500}.how dd{margin:4px 0 0}
+#std{margin-top:18px}.how details{border-top:1px solid #6b3d4a}.how summary{min-height:52px;display:flex;align-items:center;cursor:pointer;color:var(--hi)}
+#std ul{list-style:none;margin:8px 0 14px;padding:0;columns:2;column-gap:40px}#std li{break-inside:avoid;padding:7px 0;border-bottom:1px solid #5a3440;font-size:15px}#std li span{display:block;color:var(--soft);font-size:14px}.how details a{color:var(--hi)}#crel{font-size:14px;margin:8px 0 18px}
+.how footer{border-top:1px solid #6b3d4a;padding-top:16px;font-size:14px;color:#d3c0b9}
+@media(max-width:1000px){.strip{margin:0 8px 12px}.strip img{width:auto;height:104px;max-width:none}.star{grid-row:2}.t{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 44px;gap:2px 9px}h3{font-size:17px}.km{font-size:14px}.t .a{font-size:14px}.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.open{padding-inline:8px}#cats{grid-template-columns:repeat(5,minmax(0,1fr))}#cats button{min-height:52px}}
+@media(max-width:720px){.inl h2,.inl address{display:none}#cats button{min-height:48px;font-size:15px;padding:0 2px}.cur:not(.on){background:none}.cur:not(.on) h3{color:inherit}.split{grid-template-columns:minmax(0,1fr)}#side{display:none}.on .inl{display:block;padding:10px 12px 18px;background:var(--card)}.intro{grid-template-columns:minmax(0,1fr);margin:6px 0 16px}#sub button{padding:0 13px}#std ul{columns:1}.tools{width:100%}.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tools select{width:100%;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="table w">
+<nav class="top"><span class="logo">맛모음</span><a href="#how">분류 기준과 출처</a></nav>
+<div class="intro"><h1>누가 추천한 맛집인지<br>한눈에 보세요</h1><div class="find"><div class="way" role="group" aria-label="위치 정하는 방법"><button type="button" id="gps" aria-pressed="false">현재 위치</button><button type="button" id="hand" aria-pressed="true">동네 직접 고르기</button><button type="button" id="any" aria-pressed="false">동네 상관없이</button></div><p id="where" role="status"></p><div class="home" id="home"><select id="dong" aria-label="내 동네"></select></div><input id="q" type="search" aria-label="가게나 동네 검색" placeholder="가게 이름이나 동네로 찾기"></div></div>
+<div id="cats" role="group" aria-label="큰 분류"></div>
+<div id="subs"><div><div id="sub" role="group" aria-label="작은 분류"></div></div></div>
+</header>
+<main class="w">
+<section class="sec"><div class="head"><h2 id="ttl" aria-live="polite"></h2><div class="tools">
+<select id="src" aria-label="영상 출처"><option value="">모든 영상</option><option value="유튜브">유튜브</option><option value="인스타">인스타</option></select>
+<select id="won" aria-label="1인 가격"><option value="">모든 가격</option><option value="1">1만원 이하</option><option value="3">3만원 이하</option><option value="10">10만원 이하</option><option value="999">10만원 넘음</option></select>
+<select id="sort" aria-label="정렬"><option value="near" id="onear">가까운 순</option><option value="new">최신 리뷰순</option><option value="many">네이버 리뷰 많은순</option><option value="score">평점 높은순</option><option value="cheap">가격 낮은순</option></select></div></div>
+<p class="meta" style="margin-bottom:10px">예시 화면입니다. 가게, 사진, 메뉴, 추천한 사람, 구독자 수, 평점, 영업시간, 가격은 실제와 다릅니다</p><div class="split"><div id="list"></div><aside id="side" aria-live="polite" aria-label="고른 가게 정보"></aside></div></section></main>
+<section class="how w" id="how"><h2>분류 기준과 출처</h2>
+<details id="std"><summary>음식 분류 기준 보기</summary><p class="meta">한국표준산업분류 11차의 음식점 및 주점업 22개 업종을 모두 대조했습니다. 이름이 없는 음식은 그 밖의 항목에 담습니다. <a href="https://github.com/cran/KSIC" target="_blank" rel="noopener">대조한 자료</a></p><ul id="stdl"></ul></details><details id="cre"><summary>예시 사진 출처 보기</summary><p class="meta">Open Images에 모인 사진을 잘라서 썼습니다. 모두 CC BY 2.0이며 예시 가게와는 관계없는 사진입니다. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">이용 조건</a></p><p id="crel"></p></details><footer>맛모음 디자인 시안. 거리는 대략의 직선거리입니다. 지도 자료는 OpenStreetMap 기여자, Overture Maps Foundation, 서울 열린데이터에서 가져왔습니다. 영상 보기 링크는 지금은 유튜브와 인스타그램 첫 화면으로 열리고, 실제 자료를 넣으면 추천한 영상으로 바로 연결됩니다. 네이버 버튼은 지금은 동네와 음식 종류 검색으로 열리고, 실제 가게를 넣으면 그 가게 페이지로 연결됩니다.</footer></section>
+<script src="map.js"></script><script src="credits.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// 큰 분류: 코드, 이름, 작은 분류 목록
+// 같은 코드가 두 곳에 있으면 양쪽에서 모두 찾을 수 있다. 예: 회는 한식과 일식
+const M=[['korean','한식',[['table','백반 한정식'],['soup','국밥 탕 찌개'],['noodle','냉면 국수'],['mandu','만두'],['meat','돼지고기 구이'],['hanwoo','한우 소고기'],['gopchang','곱창 막창'],['duck','닭 오리'],['jokbal','족발 보쌈'],['hoe','회'],['seafood','해물 생선'],['fine','파인다이닝'],['korean-etc','그 밖의 한식']]],
+['japanese','일식',[['sushi','스시 오마카세'],['hoe','회'],['katsu','돈가스'],['ramen','라멘'],['udon','우동 소바'],['don','덮밥 카레'],['shabu','샤브샤브 스키야키'],['yakitori','야키토리 야키니쿠'],['izakaya','이자카야'],['japanese-etc','그 밖의 일식']]],
+['chinese','중식',[['jjajang','짜장 짬뽕'],['mala','마라탕 훠궈'],['lamb','양꼬치'],['dimsum','딤섬'],['chinese-course','중식 코스 요리'],['chinese-etc','그 밖의 중식']]],
+['western','양식',[['italian','이탈리안'],['french','프렌치'],['steak','스테이크 바비큐'],['spanish','스페인 지중해'],['brunch','브런치'],['fine','파인다이닝'],['western-etc','그 밖의 양식']]],
+['world','세계 음식',[['viet','베트남'],['thai','태국'],['india','인도 네팔'],['mexico','멕시코 남미'],['mideast','중동 튀르키예'],['world-etc','그 밖의 나라']]],
+['quick','분식 간편식',[['snack','떡볶이 튀김'],['gimbap','김밥'],['chicken','치킨'],['pizza','피자'],['burger','버거'],['sandwich','샌드위치 샐러드'],['takeout','포장 도시락'],['truck','푸드트럭'],['quick-etc','그 밖의 간편식']]],
+['cafe','카페 디저트',[['coffee','커피'],['bread','빵'],['cake','케이크 디저트'],['bingsu','빙수 아이스크림'],['tea','찻집'],['juice','주스 음료'],['tteok','떡 한과'],['brunch','브런치'],['cafe-etc','그 밖의 카페']]],
+['bar','술집',[['beer','맥주'],['wine','와인바'],['cocktail','칵테일 위스키'],['makgeolli','전통주'],['izakaya','이자카야'],['pocha','포차'],['bar-etc','그 밖의 술집']]],
+['buffet','뷔페',[['hotel','호텔 뷔페'],['kbuffet','한식 뷔페'],['refill','무한리필'],['buffet-etc','그 밖의 뷔페']]]];
+// 한국표준산업분류 11차 56번 음식점 및 주점업 전체와 우리 분류의 짝
+const STD=[['56111','한식 일반 음식점업','한식, 뷔페'],['56112','한식 면요리 전문점','한식의 냉면 국수'],['56113','한식 육류요리 전문점','한식의 돼지고기, 한우, 곱창, 닭 오리, 족발'],['56114','한식 해산물요리 전문점','한식의 회, 해물 생선'],['56121','중식 음식점업','중식'],['56122','일식 음식점업','일식'],['56123','서양식 음식점업','양식'],['56129','기타 외국식 음식점업','세계 음식'],['56130','기관 구내식당업','제외, 직원과 학생용 식당'],['56141','출장 음식 서비스업','제외, 찾아갈 매장이 없음'],['56142','이동 음식점업','분식 간편식의 푸드트럭'],['56150','제과점업','카페 디저트의 빵, 케이크, 떡'],['56161','피자, 햄버거, 샌드위치 및 유사 음식점업','분식 간편식의 피자, 버거, 샌드위치'],['56162','치킨 전문점','분식 간편식의 치킨'],['56191','김밥 및 기타 간이 음식점업','분식 간편식의 떡볶이, 김밥'],['56199','간이음식 포장 판매 전문점','분식 간편식의 포장 도시락'],['56211','일반 유흥주점업','제외, 접객 유흥업소'],['56212','무도 유흥주점업','제외, 춤추는 유흥업소'],['56213','생맥주 전문점','술집의 맥주'],['56219','기타 주점업','술집'],['56221','커피 전문점','카페 디저트의 커피'],['56229','기타 비알코올 음료점업','카페 디저트의 찻집, 주스 음료']];
+const mains=k=>M.filter(m=>m[2].some(s=>s[0]===k));
+const cat=k=>({n:mains(k)[0][2].find(s=>s[0]===k)[1],mn:mains(k).map(m=>m[1]).join(' ')}),Y='유튜브',I='인스타',L={self:'내돈내산',none:'표시 없음',ad:'광고'};
+// 가게: 이름, 동네, 카테고리, 한 줄, 네이버 평점, 영상[출처, 구분, 제목, 만든 사람, 몇 분 전]
+const S0=[
+['스시 달무리','성수','sushi','점심 코스와 숙성 생선 이야기가 많아요',4.71,[[Y,'self','점심 오마카세 직접 결제하고 먹어 봤습니다','한끼수첩',12],[I,'ad','성수에서 찾은 기념일 스시','오늘뭐먹냥',190],[I,'none','마지막 한 점까지 좋았던 곳','동네입맛',1500],[Y,'self','재방문 후기, 처음과 달라진 점','한끼수첩',8800]]],
+['별밭국수','망원','noodle','맑은 육수와 긴 줄이 자주 나와요',4.38,[[I,'none','비 오는 날 생각나는 냉면','면발일기',34],[Y,'self','평일 두 시에도 줄을 서는 이유','느린점심',410],[Y,'none','망원 국숫집 한 바퀴','골목접시',4300]]],
+['불멍상회','신당','meat','두꺼운 목살과 솥밥 평이 갈려요',4.22,[[Y,'ad','신당에서 만난 두툼한 목살','고기한판',58],[I,'ad','회식 장소 찾는다면 저장','오늘뭐먹냥',300],[I,'ad','솥밥까지 완벽한 한 상','주말식탁',900],[Y,'self','셋이서 먹고 계산서까지 공개','느린점심',2900],[I,'none','목살보다 솥밥','동네입맛',6100]]],
+['버터구름','연남','cake','딸기 케이크와 자리 간격 이야기가 많아요',4.55,[[I,'self','딸기 케이크 두 조각 먹은 후기','당충전소',75],[I,'none','연남 산책하다 들른 카페','주말식탁',700],[Y,'ad','요즘 연남 디저트 신상 모음','빵순례',3100]]],
+['도톰카츠 연구실','대학로','katsu','안심이 부드럽다는 말이 반복돼요',4.63,[[Y,'self','안심과 등심, 둘 다 시켜 비교','한끼수첩',130],[I,'none','공연 보기 전 혼밥','면발일기',1100],[I,'self','소금만 찍어도 되는 돈가스','동네입맛',5200]]],
+['홍등반점 구구','연희동','jjajang','간짜장과 탕수육 조합이 인기예요',4.17,[[Y,'none','동네 중국집 간짜장 도장 깨기','골목접시',220],[Y,'self','탕수육 소자 양은 이 정도','느린점심',2100],[I,'ad','연희동 데이트 코스 추천','오늘뭐먹냥',7400]]],
+['파스타 모서리','합정','italian','생면 식감은 좋고 양은 적다는 평이에요',4.49,[[I,'ad','합정 생면 파스타 신메뉴','주말식탁',260],[Y,'self','파스타 세 접시, 양이 아쉬웠던 점','한끼수첩',1700],[I,'none','바 자리에서 보는 주방','동네입맛',3900]]],
+['우직한 우','마장동','hanwoo','부위별 설명이 친절하다는 말이 많아요',4.58,[[Y,'ad','한우 코스 열두 부위 전부 공개','고기한판',350],[Y,'self','부모님 생신에 다녀왔습니다','느린점심',2600],[I,'none','살치살 한 점','면발일기',5000]]],
+['국밥 새벽달','종로','soup','맑은 국물과 이른 영업 시간이 장점이에요',4.44,[[Y,'self','아침 일곱 시 국밥 한 그릇','골목접시',480],[I,'self','출근 전 든든하게','동네입맛',1900],[Y,'none','종로 해장 지도','한끼수첩',9100]]],
+['식탁의 온도','청담','fine','채소 요리와 응대 칭찬이 많아요',4.8,[[Y,'none','계절 코스 아홉 접시 기록','주말식탁',620],[I,'ad','기념일 추천 레스토랑','오늘뭐먹냥',2300],[Y,'self','저녁 코스 가격만큼 좋았을까','한끼수첩',6800]]],
+['꼬치와 밤','을지로','wine','닭꼬치와 와인을 같이 먹는 곳이에요',4.31,[[I,'self','꼬치 다섯 개와 와인 한 잔','면발일기',830],[Y,'none','을지로 이차 장소 찾기','골목접시',3300],[I,'ad','분위기 좋은 술집 저장','오늘뭐먹냥',4100]]],
+['납작버거 공방','이태원','burger','바삭한 패티는 호평, 짠맛은 의견이 갈려요',4.26,[[Y,'self','패티 두 장, 조금 짰습니다','느린점심',1000],[I,'none','감자튀김이 주인공','동네입맛',2700],[Y,'ad','이태원 버거 신상 소개','빵순례',5600]]],
+['반찬 열두 접시','북촌','table','제철 나물과 솥밥 이야기가 많아요',4.52,[[Y,'self','한정식 점심 상차림 전부 보기','느린점심',540],[I,'none','엄마와 북촌 점심','주말식탁',3600]]],
+['떡볶이 삼거리','신당','snack','밀떡과 튀김 조합이 자주 나와요',4.35,[[I,'self','떡볶이 이 인분과 튀김 한 접시','동네입맛',95],[Y,'none','신당동 분식 한 바퀴','골목접시',2500]]],
+['면지기 라멘','홍대','ramen','진한 국물은 호평, 자리가 좁다는 평이에요',4.4,[[Y,'self','진한 국물 라멘, 짠맛 정도까지','면발일기',150],[I,'ad','홍대 라멘 신메뉴','오늘뭐먹냥',1800]]],
+['퇴근길 등불','용산','izakaya','작은 안주가 다양하다는 말이 많아요',4.33,[[I,'none','혼자 가도 편한 이자카야','면발일기',770],[Y,'self','안주 여섯 개 시켜 본 날','한끼수첩',4800]]],
+['마라 정거장','건대','lamb','양꼬치 냄새가 적다는 평이 많아요',4.19,[[Y,'none','건대 양꼬치 골목 산책','골목접시',390],[I,'ad','마라 좋아하면 저장','오늘뭐먹냥',2200]]],
+['찜통 딤섬방','여의도','dimsum','새우 딤섬 피가 얇다는 평이에요',4.47,[[Y,'self','딤섬 일곱 판 순위','한끼수첩',670],[I,'none','여의도 점심 딤섬','주말식탁',3000]]],
+['그릴 북위 삼칠','한남','steak','굽기는 정확하고 가격은 높다는 평이에요',4.5,[[Y,'ad','한남 스테이크 코스 소개','고기한판',880],[Y,'self','둘이서 먹은 스테이크 계산서','느린점심',3500]]],
+['새벽반죽','서촌','bread','오전에 거의 팔린다는 말이 많아요',4.6,[[I,'self','아침 여덟 시 빵 나오는 시간','빵순례',45],[Y,'none','서촌 빵집 세 곳','당충전소',2400]]],
+['원두 우체국','성수','coffee','산미 있는 커피 설명이 친절해요',4.57,[[Y,'self','핸드드립 네 잔 비교','당충전소',360],[I,'ad','성수 카페 추천','오늘뭐먹냥',1300]]],
+['누룩과 달','익선동','makgeolli','막걸리와 전 짝을 골라 줘요',4.41,[[Y,'self','막걸리 다섯 병 마셔 본 후기','골목접시',950],[I,'none','비 오는 날 전 한 장','동네입맛',4500]]],
+['거품 연구회','문래','beer','수제 맥주 종류가 많고 안주는 단순해요',4.28,[[I,'none','문래 맥주 산책','면발일기',1250],[Y,'ad','수제 맥주 신상 여덟 잔','주말식탁',5100]]]
+];
+// 가게 순서와 같은 주소 목록
+const A=['성동구 달무리길 12', '마포구 별밭로 27', '중구 불멍길 8', '마포구 버터길 31', '종로구 도톰로 15', '서대문구 구구길 99', '마포구 모서리길 4', '성동구 우직로 52', '종로구 새벽달길 7', '강남구 온도로 36', '중구 꼬치길 19', '용산구 납작로 23', '종로구 열두접시길 12', '중구 삼거리길 3', '마포구 면지기길 18', '용산구 등불길 41', '광진구 정거장로 66', '영등포구 찜통로 25', '용산구 그릴길 237', '종로구 반죽길 9', '성동구 우체국길 14', '종로구 누룩길 28', '영등포구 거품로 33'];
+// 작은 분류마다 한 곳씩 보이도록 채운 예시: 이름|동네|주소|분류
+const X=`설날 만두방|망원|마포구 만두방길 6|mandu
+구워라 곱창|왕십리|성동구 곱창불길 21|gopchang
+장작닭 마당|수유|강북구 장작로 44|duck
+족발 반달|장충동|중구 반달족길 17|jokbal
+물결횟집|노량진|동작구 물결횟길 5|hoe
+고등어 우산|종로|종로구 우산길 32|seafood
+손맛 실험실|방배|서초구 손맛길 11|korean-etc
+소바 여섯시|서촌|종로구 여섯시길 6|udon
+카레 등대|망원|마포구 카레등대길 13|don
+샤브 안개|잠실|송파구 안개로 70|shabu
+숯불 참새|연남|마포구 참새숯길 24|yakitori
+오니기리 책방|혜화|종로구 책방밥길 2|japanese-etc
+훠궈 붉은문|대림|영등포구 붉은문로 88|mala
+백자 중식당|압구정|강남구 백자로 19|chinese-course
+우육면 골짜기|신촌|서대문구 골짜기길 10|chinese-etc
+비스트로 푸른문|서래마을|서초구 푸른문길 26|french
+타파스 오후|이태원|용산구 오후길 38|spanish
+브런치 창가|목동|양천구 창가로 55|brunch
+감자수프 식당|북촌|종로구 수프길 20|western-etc
+하노이 골목등|광화문|종로구 골목등길 16|viet
+방콕 우체통|합정|마포구 우체통길 29|thai
+난과 향신료|동대문|종로구 향신로 37|india
+타코 선인장|한남|용산구 선인장길 12|mexico
+케밥 초승달|이태원|용산구 초승달길 45|mideast
+몽골 초원식탁|광희동|중구 초원식탁길 9|world-etc
+김밥 도화지|상수|마포구 도화지길 8|gimbap
+통닭 노을|불광|은평구 통닭노을길 30|chicken
+화덕 화요일|성수|성동구 화요일길 22|pizza
+샌드 정오|역삼|강남구 정오로 61|sandwich
+도시락 기차|서울역|용산구 도시락길 14|takeout
+달리는 닭강정|여의도|영등포구 달리는길 3|truck
+토스트 일곱시|신림|관악구 일곱시길 7|quick-etc
+빙수 고래|노원|노원구 빙수고래길 18|bingsu
+찻잎 서재|삼청동|종로구 찻잎길 25|tea
+과일 정류소|잠실|송파구 과일정류로 40|juice
+떡 보자기|익선동|종로구 보자기길 33|tteok
+고양이 만화다방|홍대|마포구 만화다방길 27|cafe-etc
+위스키 서랍|한남|용산구 서랍길 50|cocktail
+포차 파도소리|종로|종로구 파도소리길 12|pocha
+사케 한 줄|망원|마포구 한줄길 36|bar-etc
+호텔 구름층 뷔페|잠실|송파구 구름층로 100|hotel
+시골밥상 뷔페|양재|서초구 시골밥상길 48|kbuffet
+고기 끝없이|건대|광진구 끝없이길 77|refill
+채식 뷔페 풀잎|인사동|종로구 풀잎밥길 15|buffet-etc
+언덕 위 솥밥|연희동|서대문구 솥밥언덕길 11|table
+연희 원두방|연희동|서대문구 원두방길 24|coffee
+담벼락 빵집|연희동|서대문구 담벼락길 7|bread
+골목 끝 라멘|연희동|서대문구 골목끝길 19|ramen`.split('\n').map(x=>x.split('|'));
+const WHO=['한끼수첩','동네입맛','느린점심','골목접시','면발일기','주말식탁'],TT=['직접 가 본 솔직 후기','다시 갈 만한 곳일까','메뉴 세 가지 비교','평일 저녁 방문기'];
+X.forEach(([name,area,ad,k],i)=>{S0.push([name,area,k,'',4.1+(i*7%60)/100,[[i%2?Y:I,i%3?'self':'none',cat(k).n+' '+TT[i%4],WHO[i%6],170+i*113],[i%2?I:Y,i%4?'none':'ad',area+'에서 찾은 '+cat(k).n,WHO[(i+2)%6],2000+i*171]]]);A.push(ad)});
+const S=S0.map(([name,area,k,line,score,v],i)=>({id:i+1,addr:(/^(경기|부산)/.test(A[i])?'':'서울 ')+A[i],name,area,k,line,score,v:v.map(([src,l,t,who,m])=>({src,l,t,who,m}))}));
+const ago=m=>m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전';
+// 분류별 예시 가격, 단위 만원: [점심, 저녁] 또는 [1인]
+const WON={table:[1.8,3.5],soup:[1.1],noodle:[1.3],mandu:[1],meat:[1.5,3.2],hanwoo:[4.5,12],gopchang:[2.8],duck:[1.6,3],jokbal:[2.2],hoe:[3,6],seafood:[1.5,3],fine:[9,19],sushi:[6,14],katsu:[1.4],ramen:[1.2],udon:[1.1],don:[1.3],shabu:[1.9,3.4],yakitori:[3.5],izakaya:[3],jjajang:[.9,2.2],mala:[1.4,2.5],lamb:[2.6],dimsum:[1.8,2.8],'chinese-course':[4,9],italian:[2.4,4.5],french:[4.5,11],steak:[5,12],spanish:[2.5,4.8],brunch:[1.9],viet:[1.2],thai:[1.5],india:[1.6,2.4],mexico:[1.5],mideast:[1.2],snack:[.8],gimbap:[.5],chicken:[1.4],pizza:[1.6],burger:[1.2],sandwich:[1],takeout:[.9],truck:[.7],coffee:[.6],bread:[.7],cake:[1],bingsu:[1.1],tea:[.9],juice:[.7],tteok:[.8],beer:[2.2],wine:[4],cocktail:[3.5],makgeolli:[2.4],pocha:[2.3],hotel:[11,16],kbuffet:[1.2],refill:[2.3]};
+const won=s=>{const w=WON[s.k]||[1.3,2.2],m=1+(s.id%5-2)*.06;return w.map(x=>x<3?Math.round(x*m*10)/10:Math.round(x*m*2)/2)};
+const cash=x=>x<1?Math.round(x*10)+'천원':x+'만원';
+const price=s=>{const w=won(s);return w.length>1?`점심 ${w[0]<1?cash(w[0]):w[0]+'만'} 저녁 ${w[1]}만`:'1인 '+cash(w[0])};
+const reviews=s=>90+s.id*377%1900;
+// 예시 영업시간과 쉬는 요일. 지금 시각은 한국 시간으로 계산한다
+const NIGHT=['izakaya','yakitori','beer','wine','cocktail','makgeolli','pocha','bar-etc','gopchang','lamb'];
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const open=s=>{const n=new Date(Date.now()+9*36e5),d=n.getUTCDay(),t=n.getUTCHours()*60+n.getUTCMinutes(),late=NIGHT.includes(s.k),off=s.id%9,a=late?1020:s.k==='bread'||s.k==='soup'?480:660+s.id%3*30,z=late?1500:1260+s.id%3*30;
+ if(late&&t<z-1440&&(d+6)%7!==off)return [1,'영업 중 '+hm(z)+'까지'];
+ if(d===off)return [0,'오늘 휴무'];
+ return t<a?[0,'영업 전 '+hm(a)+' 시작']:t<z?[1,'영업 중 '+hm(z)+'까지']:[0,'영업 종료']};
+const state=s=>{const [on,t]=open(s);return `<span class="meta${on?' now':''}">${t}</span>`};
+const naver=s=>'https://map.naver.com/p/search/'+encodeURIComponent(s.area+' '+cat(s.k).n);
+const nv=s=>`<a class="nv" href="${naver(s)}" target="_blank" rel="noopener"><span>네이버 평점</span><span class="score">${s.score.toFixed(2)}</span></a>`;
+// 추천한 사람의 유튜브 구독자, 인스타 팔로워. 모두 예시 숫자
+const FANS={한끼수첩:[124000,31000],오늘뭐먹냥:[58000,213000],동네입맛:[17000,46000],면발일기:[9200,28000],느린점심:[87000,12000],골목접시:[342000,65000],고기한판:[510000,74000],주말식탁:[26000,98000],당충전소:[39000,152000],빵순례:[71000,184000]};
+const fans=v=>{const n=FANS[v.who][v.src===Y?0:1];return (v.src===Y?'구독자 ':'팔로워 ')+(n<10000?n.toLocaleString('ko-KR'):+(n/10000).toFixed(1)+'만')+'명'};
+// 같은 사람이 같은 곳에 여러 번 올렸으면 가장 최근 것만
+const people=s=>s.v.filter((v,i)=>s.v.findIndex(x=>x.who===v.who&&x.src===v.src)===i);
+// 예시 메뉴판: 분류|대표 메뉴|나머지 메뉴. 숫자는 천원
+const MENU=Object.fromEntries(`table|제철 솥밥 정식 18,고등어구이 정식 19,보리굴비 정식 35|나물 비빔밥 14,도토리묵 12,해물파전 18,수정과 4
+soup|맑은 돼지국밥 11,특 돼지국밥 14|순대국밥 11,수육 한 접시 28,공깃밥 1,소주 5
+noodle|물냉면 13,비빔냉면 13|메밀 온면 12,수육 반 접시 18,손만두 9,사리 추가 4
+mandu|고기 찐만두 10,김치 찐만두 10|새우만두 12,만둣국 11,군만두 9,떡만둣국 12
+meat|숙성 목살 160g 17,통삼겹 160g 17|항정살 150g 19,솥밥 6,김치찌개 8,비빔국수 7
+hanwoo|한우 등심 120g 45,살치살 100g 52,한우 모둠 300g 120|육회 32,한우 곰탕 15,된장찌개 7,깍두기 볶음밥 9
+gopchang|소곱창 200g 26,모둠 곱창 400g 48|대창 200g 25,막창 200g 24,곱창전골 38,볶음밥 4
+duck|장작 통닭 22,오리 반 마리 35|닭볶음탕 32,들깨 수제비 9,볶음밥 4,막국수 9
+jokbal|족발 중 38,반반 족발 44|보쌈 중 38,쟁반국수 14,주먹밥 5,계란찜 5
+hoe|모둠회 1인 30,광어회 소 45,점심 회덮밥 15|물회 17,연어회 32,매운탕 12,초밥 10개 20
+seafood|고등어구이 14,갈치조림 1인 19|삼치구이 14,오징어볶음 15,알탕 13,공깃밥 1
+fine|점심 코스 90,저녁 코스 190|와인 짝 3잔 75,와인 짝 5잔 120,무알코올 짝 45
+korean-etc|손맛 한 상 13,매콤 제육 한 상 14|두부김치 15,감자전 13,잔치국수 8,식혜 4
+sushi|점심 오마카세 60,저녁 오마카세 140|점심 초밥 10개 35,사케 한 잔 14,생맥주 9
+katsu|안심 돈가스 15,등심 돈가스 14|모둠 돈가스 19,치즈 돈가스 16,카레 추가 4,새우튀김 2개 6
+ramen|진한 돈코츠 라멘 12,매운 라멘 13|간장 라멘 11,차슈 추가 4,달걀 추가 2,교자 5개 6
+udon|냉소바 11,튀김 우동 12|유부 우동 10,자루 우동 11,모둠 튀김 10,유부초밥 4
+don|등심 카레 13,연어 덮밥 16|규동 11,새우튀김 카레 15,미소국 2,달걀프라이 2
+shabu|소고기 샤브 1인 19,스키야키 1인 34|채소 추가 6,소고기 추가 14,칼국수 4,달걀죽 4
+yakitori|꼬치 5개 모둠 21,꼬치 8개 모둠 32|닭다리살 4,닭날개 5,주먹밥 5,하이볼 9
+izakaya|모둠회 38,닭튀김 16|명란 달걀말이 15,어묵탕 19,꼬치 3개 13,생맥주 7
+japanese-etc|오니기리 2개 정식 12,연어 오니기리 5|명란 오니기리 5,돈지루 6,달걀말이 5,보리차 2
+jjajang|간짜장 9,짬뽕 11,탕수육 소 22|짜장면 8,볶음밥 10,군만두 8,유산슬 38
+mala|마라탕 1인 14,훠궈 1인 25|꿔바로우 18,양고기 추가 14,버섯 모둠 8,달걀볶음밥 9
+lamb|양꼬치 10개 17,양갈비 1인 28|꿔바로우 18,지삼선 17,가지튀김 18,칭다오 8
+dimsum|새우 딤섬 4개 9,샤오롱바오 6개 10|부추 딤섬 8,차슈바오 8,새우 완탕면 13,재스민차 4
+chinese-course|점심 코스 40,저녁 코스 90|북경오리 반 마리 65,전복 요리 58,게살 수프 14,짜장면 9
+chinese-etc|우육면 13,매운 우육면 14|루러우판 9,오이무침 6,물만두 8,밀크티 5
+italian|봉골레 생면 24,라구 생면 25|토마토 파스타 21,부라타 샐러드 19,티라미수 10,하우스 와인 11
+french|점심 코스 45,저녁 코스 110|양파 수프 15,오리 다리 콩피 36,크렘 브륄레 12,와인 한 잔 15
+steak|점심 스테이크 50,채끝 300g 89|티본 800g 180,시저 샐러드 18,으깬 감자 10,와인 한 잔 15
+spanish|해산물 파에야 2인 48,감바스 22|하몽 플레이트 24,문어구이 26,판콘토마테 9,상그리아 10
+brunch|브런치 플레이트 19,팬케이크 16|에그 베네딕트 18,프렌치토스트 15,수프 9,아메리카노 5
+western-etc|감자수프와 빵 13,소시지 플레이트 19|그라탱 17,닭고기 스튜 18,샐러드 11,레모네이드 6
+viet|소고기 쌀국수 12,분짜 15|해산물 쌀국수 13,짜조 9,반미 10,연유 커피 5
+thai|팟타이 15,그린 파파야 샐러드 14|똠얌꿍 19,푸팟퐁커리 28,모닝글로리 12,타이 밀크티 6
+india|치킨 커리 16,탄두리 반 마리 17|시금치 치즈 커리 16,난 3,갈릭 난 4,라씨 5
+mexico|타코 3개 15,카르니타스 부리토 14|퀘사디아 13,나초 12,과카몰리 8,코로나 8
+mideast|케밥 플레이트 12,팔라펠 샐러드 12|양고기 케밥 15,후무스와 빵 10,렌틸 수프 7,민트티 4
+world-etc|양고기 구이 13,고기 튀김빵 호쇼르 9|볶음국수 초이방 12,찐만두 보즈 11,수태차 4
+snack|떡볶이 1인 5,모둠 튀김 6|순대 5,어묵 3,떡볶이 2인 9,쿨피스 2
+gimbap|기본 김밥 4.5,참치 김밥 5.5|매운 멸치 김밥 5,달걀 김밥 5,라면 5,비빔면 5.5
+chicken|옛날 통닭 14,반반 통닭 18|양념 통닭 19,똥집 튀김 12,감자튀김 7,생맥주 5
+pizza|마르게리타 16,페퍼로니 18|버섯 피자 19,반반 피자 20,샐러드 11,콜라 3
+burger|클래식 버거 12,더블 치즈버거 15|베이컨 버거 14,감자튀김 6,어니언링 7,밀크셰이크 7
+sandwich|바질 닭가슴살 샌드 10,잠봉 샌드 11|연어 샐러드 14,시저 샐러드 11,오늘의 수프 6,착즙 주스 7
+takeout|제육 도시락 9,불고기 도시락 10|연어 도시락 12,샐러드 도시락 9,컵밥 6,미역국 2
+truck|닭강정 컵 7,닭강정 한 상자 14|매운 닭강정 7.5,떡꼬치 3,감자튀김 4,레모네이드 4
+quick-etc|햄치즈 토스트 5,불고기 토스트 6|달걀 토스트 4,핫도그 4,떡갈비 토스트 6,오렌지주스 3
+coffee|핸드드립 6,플랫 화이트 6|아메리카노 4.5,카페라테 5.5,콜드브루 6,레몬 케이크 7
+bread|소금빵 3.5,통밀 사워도우 7|크루아상 4.5,단팥빵 3.5,시나몬롤 5,아메리카노 4
+cake|딸기 케이크 10,바스크 치즈케이크 9|초코 케이크 9,얼그레이 케이크 9,마들렌 3.5,아메리카노 5
+bingsu|팥빙수 11,망고빙수 15|인절미빙수 12,젤라토 두 가지 6,붕어빵 4,식혜 5
+tea|세작 녹차 9,대추차 9|쌍화차 10,오미자차 8,호지차 8,다식 한 접시 6
+juice|착즙 오렌지 7,딸기 바나나 7|청포도 에이드 6.5,수박 주스 7,당근 사과 7,생강 레몬차 6
+tteok|찹쌀떡 3개 8,약과 3개 6|인절미 한 접시 7,개성주악 3개 8,떡 선물 상자 28,미숫가루 6
+cafe-etc|2시간 이용권 10,3시간 이용권 13|라면 5,핫초코 6,아메리카노 4,감자튀김 6
+beer|수제 라거 7,수제 에일 9|네 가지 맛보기 18,감자튀김 9,소시지 모둠 22,나초 11
+wine|닭꼬치 5개 24,하우스 와인 12|와인 한 병 58,치즈 플레이트 24,올리브 7,마늘빵 8
+cocktail|오늘의 칵테일 19,위스키 한 잔 18|하이볼 14,네그로니 18,무알코올 칵테일 12,초콜릿 12
+makgeolli|생막걸리 한 병 9,해물파전 19|막걸리 네 가지 맛보기 16,김치전 15,모둠전 26,두부김치 17
+pocha|어묵탕 18,닭발 19|계란말이 13,골뱅이무침 21,라면 5,소주 5
+bar-etc|사케 한 잔 13,숙성회 한 접시 28|사케 세 가지 맛보기 24,구운 가지 12,명란구이 15,우메보시 5
+hotel|평일 점심 110,평일 저녁 145|주말과 공휴일 160,어린이 65,와인 무제한 추가 45
+kbuffet|평일 점심 12,저녁과 주말 15|어린이 8,막걸리 5,식혜 0
+refill|소고기와 돼지고기 23,돼지고기만 19|어린이 12,된장찌개 5,냉면 6,음료 무제한 3
+buffet-etc|채식 뷔페 점심 16,채식 뷔페 저녁 21|어린이 10,포장 상자 13,콤부차 6`.split('\n').map(l=>{const [k,...g]=l.split('|');return [k,g.map(x=>x.split(',').map(i=>{const c=i.lastIndexOf(' ');return [i.slice(0,c),+i.slice(c+1)]}))]}));
+// 가게가 네이버에 메뉴판을 올리지 않은 경우도 보이도록 일부 가게는 비워 둔다
+const menu=s=>{if(s.id%9===0)return `<h4>메뉴판</h4><p class="none-menu">가게가 네이버에 올린 메뉴판이 없습니다.</p>`;
+ const m=1+(s.id%5-2)*.06,row=([n,p])=>`<li><span>${esc(n)}</span><b>${p?(Math.max(1,Math.round(p*m*2)/2)*1000).toLocaleString('ko-KR')+'원':'무료'}</b></li>`,[top,etc]=MENU[s.k];
+ return `<h4>메뉴판</h4><ul class="menu top-menu">${top.map(row).join('')}</ul><ul class="menu">${etc.map(row).join('')}</ul>`};
+const URLS={[Y]:'https://www.youtube.com/',[I]:'https://www.instagram.com/'};
+const panel=s=>`<div class="p"><div class="ph"><div><h2>${esc(s.name)}</h2><address>${esc(s.addr)}</address><span class="meta">${cat(s.k).n}${far(s)&&', '+far(s)}</span><div class="hp">${state(s)} <span class="meta">${price(s)}</span></div></div>${nv(s)}</div>
+<h4>추천한 사람</h4>${people(s).map(v=>`<div class="v"><div><b>${esc(v.who)}</b><span class="fan">${fans(v)}</span></div><a class="go" href="${URLS[v.src]}" target="_blank" rel="noopener" aria-label="${esc(v.who)} ${v.src} 영상 보기">${v.src} 보기</a></div>`).join('')}
+${menu(s)}
+<p class="near">${byStation(s)}</p><div class="mapbox"><canvas class="map" tabindex="0" role="img" data-name="${esc(s.name)}" aria-label="${esc(s.name)} 위치 지도"></canvas><div class="zoom"><button type="button" data-z="1.6" aria-label="지도 확대">+</button><button type="button" data-z=".625" aria-label="지도 축소">−</button></div><span class="credit">OpenStreetMap, Overture</span></div><div class="fit"><button type="button" data-fit="shop">가게 주변</button><button type="button" data-fit="both">${!from()?'가까운 역과 함께':me?'내 위치와 함께':esc(dong)+'과 함께'}</button></div></div>`;
+// 동네 중심의 대략 위치. 실제 가게를 넣을 때는 가게 주소의 정확한 위치로 바꾼다
+const G={성수:[37.5446,127.0559],망원:[37.556,126.9019],신당:[37.5656,127.019],연남:[37.5627,126.9237],대학로:[37.582,127.0019],연희동:[37.5685,126.93],합정:[37.5495,126.9139],마장동:[37.566,127.043],종로:[37.5704,126.991],청담:[37.5244,127.0473],을지로:[37.5663,126.991],이태원:[37.5345,126.9946],북촌:[37.5815,126.985],홍대:[37.5563,126.9236],용산:[37.5299,126.9648],건대:[37.5404,127.0692],여의도:[37.5216,126.9243],한남:[37.534,127.002],서촌:[37.579,126.971],익선동:[37.574,126.989],문래:[37.5179,126.8948],왕십리:[37.5613,127.0371],수유:[37.638,127.0257],장충동:[37.56,127.002],노량진:[37.5135,126.9426],방배:[37.4815,126.9976],잠실:[37.5133,127.1001],혜화:[37.5865,127.001],대림:[37.493,126.8958],압구정:[37.5271,127.0286],신촌:[37.5552,126.9369],서래마을:[37.4985,126.999],광화문:[37.5716,126.9769],동대문:[37.5714,127.0095],광희동:[37.5645,127.006],상수:[37.5478,126.9229],역삼:[37.5006,127.0364],서울역:[37.5547,126.9707],신림:[37.4842,126.9297],삼청동:[37.586,126.982],양재:[37.4842,127.0346],인사동:[37.574,126.985],상암:[37.578,126.89],불광:[37.6105,126.93],목동:[37.5265,126.8645],노원:[37.6554,127.0614],천호:[37.5386,127.1236],마곡:[37.5602,126.8254],사당:[37.4766,126.9816],홍제:[37.5888,126.944],남가좌:[37.572,126.916],길음:[37.6035,127.025]};
+let dong='연희동';try{const d=localStorage.getItem('dong');if(G[d])dong=d}catch{}
+let me=null; // 현재 위치. 이 기기 안에서 계산에만 쓰고 저장하지 않는다
+let any=false; // 동네 상관없이 보기
+const from=()=>any?null:me||G[dong];
+const gap=([a,b],[c,d])=>{const R=Math.PI/180;return 6371*Math.hypot((d-b)*R*Math.cos((a+c)/2*R),(c-a)*R)};
+const km=s=>gap(from(),MAP.pos[s.name]);
+const len=k=>k<1?Math.max(10,Math.round(k*100)*10)+'m':(k<9.95?k.toFixed(1):Math.round(k))+'km';
+const far=s=>from()?'약 '+len(km(s)):'';
+const closest=(p,o)=>Object.keys(o).reduce((a,k)=>gap(p,o[k])<gap(p,o[a])?k:a);
+const DIR=['동','북동','북','북서','서','남서','남','남동'];
+const byStation=s=>{const p=MAP.pos[s.name],n=closest(p,MAP.st),q=MAP.st[n],k=gap(p,q),w=/역$/.test(n)?n:n+'역';
+ return k<.08?`<b>${n&&esc(w)}</b> 바로 옆`:`<b>${esc(w)}</b>에서 ${DIR[(Math.round(Math.atan2(p[0]-q[0],(p[1]-q[1])*.79)/(Math.PI/4))+8)%8]}쪽으로 약 ${len(k)}`};
+let main='',pick='',sel=0;
+const vids=s=>s.v.filter(x=>(!$('src').value||x.src===$('src').value));
+const inWon=s=>{const v=+$('won').value,w=Math.min(...won(s));return !v||(v===999?w>10:w<=v)};
+function draw(){
+ $('cats').innerHTML=`<button type="button" data-m="all" aria-pressed="${!main}">전체</button>`+M.map(([k,n])=>`<button type="button" data-m="${k}" aria-expanded="${k===main}" aria-controls="subs">${n}</button>`).join('');
+ const base=S.filter(s=>vids(s).length&&inWon(s)),m=M.find(x=>x[0]===main),num=t=>base.filter(t).length;
+ $('subs').className=m?'on':'';if(!m)$('sub').innerHTML='';
+ if(m)$('sub').innerHTML=[['','전체'],...m[2]].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===pick}">${n}<span>${num(s=>k?s.k===k:m[2].some(x=>x[0]===s.k))}곳</span></button>`).join('');
+ const q=$('q').value.replace(/\s/g,''),o=$('sort').value;
+ const a=S.map(s=>({...s,v:vids(s)})).filter(s=>s.v.length&&(!m||m[2].some(x=>x[0]===s.k))&&(!pick||s.k===pick)&&inWon(s)&&(s.name+s.area+cat(s.k).mn+cat(s.k).n).replace(/\s/g,'').includes(q))
+  .sort((x,y)=>o==='near'&&from()?km(x)-km(y)||x.v[0].m-y.v[0].m:o==='many'?reviews(y)-reviews(x):o==='cheap'?Math.min(...won(x))-Math.min(...won(y)):o==='score'?y.score-x.score:x.v[0].m-y.v[0].m);
+ $('ttl').textContent=(pick?cat(pick).n:m?m[1]:q?'검색 결과':from()&&o==='near'?(me?'현재 위치':dong)+'에서 가까운 가게':'전체 가게')+' '+a.length+'곳';
+ const cur=a.find(s=>s.id===sel)||a[0];
+ $('list').innerHTML=a.map(s=>`<article class="shop${s===cur?' cur':''}${s.id===sel?' on':''}"><button type="button" class="open" data-s="${s.id}" aria-expanded="${s.id===sel}"><span class="t"><h3>${esc(s.name)}</h3><span class="star"><i>★</i> ${s.score.toFixed(2)} <span>${reviews(s).toLocaleString('ko-KR')}</span></span><span class="a">${esc(s.addr.replace(/^서울 /,''))}</span><span class="km">${far(s).replace('약 ','')}</span></span></button><div class="strip" data-s="${s.id}"><img src="photo/${s.id}.webp" width="968" height="170" loading="lazy" alt="${esc(cat(s.k).n)} 예시 사진 세 장"></div><div class="inl">${s.id===sel?panel(s):''}</div></article>`).join('')||'<p class="empty">조건에 맞는 가게가 없습니다. 검색어를 지우거나 다른 음식을 골라 보세요.</p>';
+ $('side').innerHTML=cur?panel(cur):'';$('side').scrollTop=0;
+ maps();
+}
+// 지도: 도로와 물은 1e-5도 단위의 차이값으로 저장되어 있어 한 번만 풀어 둔다
+const [OX,OY]=MAP.o,KX=.793,path=(d,p,c)=>{let x=0,y=0;for(let i=0;i<d.length;i+=2){x+=d[i];y+=d[i+1];i?p.lineTo(x*KX,-y):p.moveTo(x*KX,-y)}if(c)p.closePath()};
+const all=(a,c)=>{const p=new Path2D;for(const d of a)path(d,p,c);return p};
+const P={water:all(MAP.water.flat(),true),big:all(MAP.big),mid:all(MAP.mid),small:all(MAP.small)};
+const xy=([a,b])=>[(b-OX)*1e5*KX,-(a-OY)*1e5];
+const inMap=([a,b])=>b>MAP.b[0]&&a>MAP.b[1]&&b<MAP.b[2]&&a<MAP.b[3];
+let fitMode='both',view=null,shown='';
+function aim(cv,name,mode){
+ const s=xy(MAP.pos[name]),m=from()&&inMap(from())?xy(from()):null,w=cv.clientWidth,H=cv.clientHeight;
+ if(mode==='shop')view={x:s[0],y:s[1],k:Math.min(w,H)/820};
+ else{ // 가게와 내 위치, 가까운 역이 함께 들어오게 맞춘다
+  const p=MAP.pos[name],q=MAP.st[closest(p,MAP.st)],a=[s,...m?[m]:[],...gap(p,q)<1.6?[xy(q)]:[]],X=a.map(v=>v[0]),Y=a.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+  view={x:(x0+x1)/2,y:(y0+y1)/2-8,k:Math.min(.42,(w-230)/Math.max(1,x1-x0),(H-110)/Math.max(1,y1-y0))};view.x+=28/view.k}
+}
+function paint(cv){
+ const w=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1,g=cv.getContext('2d'),{x,y,k}=view;if(!w)return;
+ cv.width=w*r;cv.height=H*r;
+ g.setTransform(r*k,0,0,r*k,r*(w/2-x*k),r*(H/2-y*k));
+ g.fillStyle='#2f5f86';g.fill(P.water,'evenodd');g.lineJoin=g.lineCap='round';
+ const line=(p,c,px)=>{g.strokeStyle=c;g.lineWidth=px/k;g.stroke(p)};
+ if(k>.12)line(P.small,'#54424a',Math.min(5,k*9));
+ if(k>.035)line(P.mid,'#7b636b',Math.min(8,.7+k*13));
+ line(P.big,'#a88b8b',Math.min(11,1+k*17));
+ g.setTransform(r,0,0,r,0,0);
+ const at=p=>{const [a,b]=xy(p);return [(a-x)*k+w/2,(b-y)*k+H/2]},font='"IBM Plex Sans KR",sans-serif',used=[];
+ const free=(a,b,c,d)=>{if(a<2||b<2||c>w-2||d>H-2||(c>w-58&&b<108)||used.some(u=>a<u[2]&&c>u[0]&&b<u[3]&&d>u[1]))return false;used.push([a,b,c,d]);return true};
+ const word=(t,a,b,c,size,weight=400)=>{g.font=`${weight} ${size}px ${font}`;g.lineWidth=4;g.strokeStyle='#120b0e';g.strokeText(t,a,b);g.fillStyle=c;g.fillText(t,a,b)};
+ g.textBaseline='middle';
+ const name=cv.dataset.name,s=at(MAP.pos[name]),here=from()&&inMap(from()),m=here?at(from()):s,near=Math.hypot(s[0]-m[0],s[1]-m[1])>14;
+ used.push([0,H-40,110,H]);used.push([w-190,H-26,w,H]);used.push([s[0]-16,s[1]-40,s[0]+16,s[1]+4]);
+ if(here&&near){g.setLineDash([3,7]);g.lineWidth=2.5;g.strokeStyle='#9cc4f4';g.beginPath();g.moveTo(...m);g.lineTo(...s);g.stroke();g.setLineDash([]);
+  g.fillStyle='#fff';g.beginPath();g.arc(...m,9,0,7);g.fill();g.fillStyle='#3f8df0';g.beginPath();g.arc(...m,6,0,7);g.fill();used.push([m[0]-10,m[1]-10,m[0]+10,m[1]+10])}
+ // 가게 핀
+ const pin=()=>{g.fillStyle='#ff6f59';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(...s);g.bezierCurveTo(s[0]-6,s[1]-12,s[0]-14,s[1]-16,s[0]-14,s[1]-25);g.arc(s[0],s[1]-25,14,Math.PI,0);g.bezierCurveTo(s[0]+14,s[1]-16,s[0]+6,s[1]-12,...s);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(s[0],s[1]-25,5,0,7);g.fill();};
+ const label=(t,p,c,size,weight,gapY)=>{g.font=`${weight} ${size}px ${font}`;const L=g.measureText(t).width;for(const [a,b] of[[p[0]+18,p[1]+gapY],[p[0]-18-L,p[1]+gapY],[p[0]-L/2,p[1]+18],[p[0]-L/2,p[1]+gapY-26]])if(free(a-1,b-size*.7,a+L+3,b+size*.7)){word(t,a,b,c,size,weight);return}};
+ label(name,s,'#fff',17,500,-25);
+ if(here&&near)label(me?'내 위치':dong+' 중심',m,'#bcd9fb',15,500,0);
+ // 지하철역은 고른 가게에서 가까운 순서로, 글자가 겹치지 않는 만큼만
+ const st=Object.entries(MAP.st).map(([n,p])=>[n,at(p),gap(p,MAP.pos[name])]).filter(([,p])=>p[0]>0&&p[1]>0&&p[0]<w&&p[1]<H).sort((a,b)=>a[2]-b[2]);
+ let c=0;for(const [n,p] of st){if(c>11)break;g.font=`400 ${c?13:15}px ${font}`;const t=/역$/.test(n)?n:n+'역',L=g.measureText(t).width;
+  const hit=used.some(u=>p[0]+6>u[0]&&p[0]-6<u[2]&&p[1]+6>u[1]&&p[1]-6<u[3]);if(hit&&c)continue;if(!hit)used.push([p[0]-5,p[1]-5,p[0]+5,p[1]+5]);
+  // 가장 가까운 역은 자리가 겹치면 왼쪽, 아래, 위 순으로 옮겨 꼭 적는다
+  const spot=[[10,0],[-10-L,0],[-L/2,18],[-L/2,-18],[-26-L,0],[-26-L,-14],[26,0]].find(([dx,dy])=>free(p[0]+dx-3,p[1]+dy-9,p[0]+dx+L+3,p[1]+dy+9));if(!spot&&c){used.pop();continue}c++;
+  g.fillStyle='#120b0e';g.strokeStyle='#f5ebe3';g.lineWidth=2;g.beginPath();g.arc(...p,c===1?5:4,0,7);if(!hit){g.fill();g.stroke()}if(spot)word(t,p[0]+spot[0],p[1]+spot[1],'#f5ebe3',c===1?15:13)}
+ // 큰길 이름은 지도 가운데 가까운 것부터 한 번씩
+ const rd=[];for(const [n,big,...q] of MAP.road){if(!big&&k<.1)continue;let best;for(let i=0;i<q.length;i+=2){const p=at([q[i],q[i+1]]),d=Math.hypot(p[0]-w/2,p[1]-H/2);if(p[0]>0&&p[1]>0&&p[0]<w&&p[1]<H&&(!best||d<best[2]))best=[n,p,d-big*60]}if(best)rd.push(best)}
+ let rc=0;for(const [n,p] of rd.sort((a,b)=>a[2]-b[2])){if(rc>6)break;g.font=`400 13px ${font}`;const L=g.measureText(n).width/2;if(free(p[0]-L-4,p[1]-10,p[0]+L+4,p[1]+10)){word(n,p[0]-L,p[1],'#d9c3bc',13);rc++}}
+ pin();
+ // 1눈금 길이: 1px은 1/k 단위, 1단위는 약 1.11m
+ const M1=1.112/k,u=[50,100,200,500,1000,2000,5000,10000,20000].find(v=>v/M1>45)||20000,L=u/M1;
+ g.strokeStyle='#f5ebe3';g.lineWidth=2;g.beginPath();g.moveTo(12,H-14);g.lineTo(12+L,H-14);g.stroke();word(u<1000?u+'m':u/1000+'km',12,H-27,'#f5ebe3',13);
+}
+const live=()=>[...document.querySelectorAll('.map')].find(c=>c.clientWidth);
+function maps(){const cv=live();if(!cv)return;const id=cv.dataset.name+from()+fitMode+cv.clientWidth;if(id!==shown||!view){shown=id;aim(cv,cv.dataset.name,fitMode)}
+ for(const b of document.querySelectorAll('[data-fit]'))b.setAttribute('aria-pressed',b.dataset.fit===fitMode);paint(cv)}
+const zoom=q=>{view.k=Math.max(.006,Math.min(1.6,view.k*q));paint(live())};
+const drag=new Map();
+document.addEventListener('pointerdown',e=>{if(e.target.matches('.map')){drag.set(e.pointerId,[e.clientX,e.clientY]);e.target.setPointerCapture(e.pointerId)}});
+document.addEventListener('pointermove',e=>{const o=drag.get(e.pointerId);if(!o)return;
+ if(drag.size===2){const q=[...drag].find(([i])=>i!==e.pointerId)[1],d=p=>Math.hypot(p[0]-q[0],p[1]-q[1]);view.k=Math.max(.006,Math.min(1.6,view.k*d([e.clientX,e.clientY])/Math.max(1,d(o))))}
+ view.x-=(e.clientX-o[0])/view.k/drag.size;view.y-=(e.clientY-o[1])/view.k/drag.size;drag.set(e.pointerId,[e.clientX,e.clientY]);paint(live())});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>drag.delete(e.pointerId));
+document.addEventListener('keydown',e=>{if(!e.target.matches?.('.map'))return;const s=60/view.k,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
+ if(d){view.x+=d[0];view.y+=d[1];paint(live())}else if(e.key==='+'||e.key==='=')zoom(1.6);else if(e.key==='-')zoom(.625);else return;e.preventDefault()});
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;maps()}});document.fonts?.ready.then(()=>live()&&view&&paint(live()));
+// 위치 정하는 방법
+function way(text){$('gps').setAttribute('aria-pressed',!any&&!!me);$('hand').setAttribute('aria-pressed',!any&&!me);$('any').setAttribute('aria-pressed',any);$('home').hidden=any||!!me;$('where').textContent=text||'';$('where').hidden=!text;$('onear').hidden=$('onear').disabled=any}
+function moved(text){$('sort').value=any?'new':'near';fitMode='both';way(text);draw()}
+$('hand').onclick=()=>{me=null;any=false;moved()};
+$('any').onclick=()=>{me=null;any=true;moved()};
+$('gps').onclick=()=>{
+ any=false;const no=t=>{me=null;moved(t)};
+ if(!navigator.geolocation)return no('이 브라우저는 현재 위치를 지원하지 않습니다. 동네를 골라 주세요.');
+ way('현재 위치를 찾는 중입니다');
+ navigator.geolocation.getCurrentPosition(p=>{if(any)return;me=[p.coords.latitude,p.coords.longitude];
+  const d=closest(me,G);moved(inMap(me)?`${d} 근처입니다. 오차 약 ${len(p.coords.accuracy/1000)}. 위치는 저장하지 않습니다.`:'지금 계신 곳은 서울 지도 밖입니다. 거리만 계산해 보여 드립니다.')},
+  e=>any||no(e.code===1?'위치 사용이 막혀 있습니다. 브라우저에서 허용하거나 동네를 골라 주세요.':'현재 위치를 찾지 못했습니다. 다시 누르거나 동네를 골라 주세요.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+};
+function route(){sel=S.find(s=>'#shop-'+s.id===location.hash)?.id||0;draw()}
+document.addEventListener('click',e=>{const g=q=>e.target.closest(q),b=g('[data-s]'),k=g('[data-k]'),m=g('[data-m]');
+ if(b){const id=+b.dataset.s;sel=sel===id&&innerWidth<=720?0:id;history.replaceState(null,'',sel?'#shop-'+sel:location.pathname+location.search);draw();const n=document.querySelector(`[data-s="${id}"]`);n.focus({preventScroll:true});if(innerWidth<=720)n.scrollIntoView({block:'nearest'})}
+ if(m){main=m.dataset.m==='all'||main===m.dataset.m?'':m.dataset.m;pick='';draw();document.querySelector(`[data-m=${m.dataset.m}]`).focus({preventScroll:true})}
+ const z=g('[data-z]'),ft=g('[data-fit]');if(z)zoom(+z.dataset.z);if(ft){fitMode=ft.dataset.fit;shown='';maps()}
+ if(k){pick=k.dataset.k;draw();document.querySelector(`[data-k="${pick}"]`).focus({preventScroll:true});$('ttl').scrollIntoView({block:'nearest'})}});
+$('dong').innerHTML=Object.keys(G).sort((a,b)=>a.localeCompare(b,'ko')).map(d=>`<option>${d}</option>`).join('');$('dong').value=dong;
+$('dong').addEventListener('change',()=>{dong=$('dong').value;try{localStorage.setItem('dong',dong)}catch{}moved()});
+$('q').addEventListener('input',draw);for(const i of['src','won','sort'])$(i).addEventListener('change',draw);
+addEventListener('hashchange',route);
+$('stdl').innerHTML=STD.map(([c,n,t])=>`<li>${c} ${n}<span>${t}</span></li>`).join('');
+$('crel').innerHTML=CREDITS.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(', ');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({any,dong,main,pick,q:$('q').value,s:$('src').value,w:$('won').value,o:$('sort').value}));
+const start=d=>{if(G[d?.dong]){dong=d.dong;$('dong').value=dong;any=!!d.any;main=M.some(x=>x[0]===d.main)?d.main:'';pick=main?d.pick:'';$('q').value=d.q;$('src').value=d.s;$('won').value=d.w||'';$('sort').value=d.o}way();route()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
